@@ -1,0 +1,14 @@
+{
+  "messageId": "<automated@mail.example.test>",
+  "threadId": "thr-automated",
+  "fromAddress": "noreply@example.test",
+  "fromName": null,
+  "toAddress": "support@yourdomain.test",
+  "subject": "Out of office",
+  "bodyText": "I am away from the office.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-replied"
+  },
+  "attachmentNames": []
+}

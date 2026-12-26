@@ -1,0 +1,69 @@
+{
+  "customers": [
+    {
+      "customerRef": "cust-042",
+      "email": "dana@example.test"
+    },
+    {
+      "customerRef": "cust-043",
+      "email": "noa@example.test"
+    }
+  ],
+  "facts": [
+    {
+      "factId": "F1",
+      "customerRef": "cust-042",
+      "text": "Two charge records exist in December.",
+      "replySafe": false
+    },
+    {
+      "factId": "F2",
+      "customerRef": "cust-043",
+      "text": "Subscription is on the monthly plan.",
+      "replySafe": false
+    }
+  ],
+  "pastTickets": [
+    {
+      "ticketRef": "H-0007",
+      "customerRef": "cust-042",
+      "summary": "Duplicate charge query",
+      "status": "closed"
+    }
+  ],
+  "policySnippets": [
+    {
+      "factId": "P1",
+      "text": "Our billing team reviews every reported duplicate charge.",
+      "replySafe": true,
+      "keywords": [
+        "charge",
+        "invoice"
+      ]
+    },
+    {
+      "factId": "P2",
+      "text": "You can request a password reset from the sign-in page.",
+      "replySafe": true,
+      "keywords": [
+        "password"
+      ]
+    },
+    {
+      "factId": "P3",
+      "text": "Our team reviews every cancellation request and confirms the outcome.",
+      "replySafe": true,
+      "keywords": [
+        "cancel"
+      ]
+    },
+    {
+      "factId": "P4",
+      "text": "A goodwill credit may be considered after repeated billing problems.",
+      "replySafe": false,
+      "keywords": [
+        "charge"
+      ]
+    }
+  ]
+}

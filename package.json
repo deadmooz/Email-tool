@@ -1,0 +1,32 @@
+{
+  "name": "email-support-tool",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "cli"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run tests/unit",
+    "test:integration": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run tests/integration",
+    "test:e2e": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run tests/e2e",
+    "cli": "tsx --env-file=.env cli/src/main.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "broker:init": "tsx scripts/init-broker.ts"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "dependencies": {
+    "tsx": "^4.19.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "messageId": "<risk-legal@mail.example.test>",
+  "threadId": "thr-risk-legal",
+  "fromAddress": "max@example.test",
+  "fromName": "Max Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Final warning",
+  "bodyText": "I was charged twice. My lawyer will be in touch.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

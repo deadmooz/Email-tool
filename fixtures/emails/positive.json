@@ -1,0 +1,12 @@
+{
+  "messageId": "<positive@mail.example.test>",
+  "threadId": "thr-positive",
+  "fromAddress": "pat@example.test",
+  "fromName": "Pat Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Great service",
+  "bodyText": "Thank you, I love the product. Excellent work!",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

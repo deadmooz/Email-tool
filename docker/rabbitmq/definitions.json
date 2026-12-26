@@ -1,0 +1,693 @@
+{
+ "exchanges": [
+  {
+   "name": "x.ingestion",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.parser",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.triage",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.classifier",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.routing",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.context",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.analysis",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.response",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.escalation",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.delivery",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  },
+  {
+   "name": "x.audit",
+   "vhost": "/",
+   "type": "topic",
+   "durable": true,
+   "auto_delete": false,
+   "internal": false,
+   "arguments": {}
+  }
+ ],
+ "queues": [
+  {
+   "name": "q.ingestion",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.ingestion.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.parser",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.parser.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.triage",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.triage.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.classifier",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.classifier.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.routing",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.routing.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.context",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.context.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.analysis",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.analysis.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.response",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.response.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.escalation",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.escalation.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.delivery",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.delivery.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.audit",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  },
+  {
+   "name": "q.audit.dlq",
+   "vhost": "/",
+   "durable": true,
+   "auto_delete": false,
+   "arguments": {}
+  }
+ ],
+ "bindings": [
+  {
+   "source": "x.ingestion",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.parser",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.triage",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.classifier",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.routing",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.context",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.analysis",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.response",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.escalation",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.delivery",
+   "vhost": "/",
+   "destination": "q.ingestion",
+   "destination_type": "queue",
+   "routing_key": "email.status.changed",
+   "arguments": {}
+  },
+  {
+   "source": "x.ingestion",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.parser",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.triage",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.classifier",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.routing",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.context",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.analysis",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.response",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.escalation",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.delivery",
+   "vhost": "/",
+   "destination": "q.audit",
+   "destination_type": "queue",
+   "routing_key": "audit.event",
+   "arguments": {}
+  },
+  {
+   "source": "x.ingestion",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.parser",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.triage",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.classifier",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.routing",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.context",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.analysis",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.response",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.escalation",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.delivery",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "email.triage.required",
+   "arguments": {}
+  },
+  {
+   "source": "x.ingestion",
+   "vhost": "/",
+   "destination": "q.parser",
+   "destination_type": "queue",
+   "routing_key": "email.received",
+   "arguments": {}
+  },
+  {
+   "source": "x.parser",
+   "vhost": "/",
+   "destination": "q.triage",
+   "destination_type": "queue",
+   "routing_key": "email.parsed",
+   "arguments": {}
+  },
+  {
+   "source": "x.triage",
+   "vhost": "/",
+   "destination": "q.classifier",
+   "destination_type": "queue",
+   "routing_key": "email.screened",
+   "arguments": {}
+  },
+  {
+   "source": "x.classifier",
+   "vhost": "/",
+   "destination": "q.routing",
+   "destination_type": "queue",
+   "routing_key": "email.classified",
+   "arguments": {}
+  },
+  {
+   "source": "x.routing",
+   "vhost": "/",
+   "destination": "q.response",
+   "destination_type": "queue",
+   "routing_key": "email.route.positive",
+   "arguments": {}
+  },
+  {
+   "source": "x.routing",
+   "vhost": "/",
+   "destination": "q.context",
+   "destination_type": "queue",
+   "routing_key": "email.review.requested",
+   "arguments": {}
+  },
+  {
+   "source": "x.context",
+   "vhost": "/",
+   "destination": "q.analysis",
+   "destination_type": "queue",
+   "routing_key": "email.context.ready.negative",
+   "arguments": {}
+  },
+  {
+   "source": "x.context",
+   "vhost": "/",
+   "destination": "q.response",
+   "destination_type": "queue",
+   "routing_key": "email.context.ready.neutral",
+   "arguments": {}
+  },
+  {
+   "source": "x.analysis",
+   "vhost": "/",
+   "destination": "q.response",
+   "destination_type": "queue",
+   "routing_key": "email.analyzed",
+   "arguments": {}
+  },
+  {
+   "source": "x.response",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "draft.ready",
+   "arguments": {}
+  },
+  {
+   "source": "x.response",
+   "vhost": "/",
+   "destination": "q.delivery",
+   "destination_type": "queue",
+   "routing_key": "reply.auto.requested",
+   "arguments": {}
+  },
+  {
+   "source": "x.escalation",
+   "vhost": "/",
+   "destination": "q.delivery",
+   "destination_type": "queue",
+   "routing_key": "reply.approved",
+   "arguments": {}
+  },
+  {
+   "source": "x.delivery",
+   "vhost": "/",
+   "destination": "q.escalation",
+   "destination_type": "queue",
+   "routing_key": "delivery.completed",
+   "arguments": {}
+  },
+  {
+   "source": "x.ingestion",
+   "vhost": "/",
+   "destination": "q.ingestion.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.ingestion",
+   "arguments": {}
+  },
+  {
+   "source": "x.parser",
+   "vhost": "/",
+   "destination": "q.parser.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.parser",
+   "arguments": {}
+  },
+  {
+   "source": "x.triage",
+   "vhost": "/",
+   "destination": "q.triage.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.triage",
+   "arguments": {}
+  },
+  {
+   "source": "x.classifier",
+   "vhost": "/",
+   "destination": "q.classifier.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.classifier",
+   "arguments": {}
+  },
+  {
+   "source": "x.routing",
+   "vhost": "/",
+   "destination": "q.routing.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.routing",
+   "arguments": {}
+  },
+  {
+   "source": "x.context",
+   "vhost": "/",
+   "destination": "q.context.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.context",
+   "arguments": {}
+  },
+  {
+   "source": "x.analysis",
+   "vhost": "/",
+   "destination": "q.analysis.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.analysis",
+   "arguments": {}
+  },
+  {
+   "source": "x.response",
+   "vhost": "/",
+   "destination": "q.response.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.response",
+   "arguments": {}
+  },
+  {
+   "source": "x.escalation",
+   "vhost": "/",
+   "destination": "q.escalation.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.escalation",
+   "arguments": {}
+  },
+  {
+   "source": "x.delivery",
+   "vhost": "/",
+   "destination": "q.delivery.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.delivery",
+   "arguments": {}
+  },
+  {
+   "source": "x.audit",
+   "vhost": "/",
+   "destination": "q.audit.dlq",
+   "destination_type": "queue",
+   "routing_key": "dlq.audit",
+   "arguments": {}
+  }
+ ]
+}

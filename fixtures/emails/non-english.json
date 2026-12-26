@@ -1,0 +1,12 @@
+{
+  "messageId": "<non-english@mail.example.test>",
+  "threadId": "thr-non-english",
+  "fromAddress": "eva@example.test",
+  "fromName": "Eva Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Pedido",
+  "bodyText": "Hola, necesito ayuda con mi pedido.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

@@ -1,0 +1,12 @@
+{
+  "messageId": "<neutral-question@mail.example.test>",
+  "threadId": "thr-neutral-question",
+  "fromAddress": "sam@example.test",
+  "fromName": "Sam Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Password reset",
+  "bodyText": "How can I reset my password?",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

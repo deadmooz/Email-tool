@@ -1,0 +1,12 @@
+{
+  "messageId": "<negative-billing@mail.example.test>",
+  "threadId": "thr-negative-billing",
+  "fromAddress": "dana@example.test",
+  "fromName": "Dana Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Charged twice this month",
+  "bodyText": "I was charged twice. This is the second time I have written. Please fix it.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

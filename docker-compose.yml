@@ -1,0 +1,240 @@
+name: email-support-tool
+
+x-app: &app
+  image: email-support-tool:local
+  restart: unless-stopped
+  init: true
+  depends_on:
+    setup:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: email_support
+      POSTGRES_USER: es_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/new-env.ps1}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U es_admin -d email_support"]
+      interval: 3s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    hostname: rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_ADMIN_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_ADMIN_PASSWORD}
+    volumes: [rabbitdata:/var/lib/rabbitmq]
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      retries: 30
+
+  setup:
+    image: email-support-tool:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: ["sh", "-c", "node --import tsx scripts/migrate.ts && node --import tsx scripts/init-broker.ts"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      DATABASE_ADMIN_URL: postgres://es_admin:${POSTGRES_PASSWORD}@postgres:5432/email_support
+      RABBITMQ_ADMIN_USER: ${RABBITMQ_ADMIN_USER}
+      RABBITMQ_ADMIN_PASSWORD: ${RABBITMQ_ADMIN_PASSWORD}
+      DB_PASSWORD_INGESTION: ${DB_PASSWORD_INGESTION}
+      AMQP_PASSWORD_INGESTION: ${AMQP_PASSWORD_INGESTION}
+      DB_PASSWORD_PARSER: ${DB_PASSWORD_PARSER}
+      AMQP_PASSWORD_PARSER: ${AMQP_PASSWORD_PARSER}
+      DB_PASSWORD_TRIAGE: ${DB_PASSWORD_TRIAGE}
+      AMQP_PASSWORD_TRIAGE: ${AMQP_PASSWORD_TRIAGE}
+      DB_PASSWORD_CLASSIFIER: ${DB_PASSWORD_CLASSIFIER}
+      AMQP_PASSWORD_CLASSIFIER: ${AMQP_PASSWORD_CLASSIFIER}
+      DB_PASSWORD_ROUTING: ${DB_PASSWORD_ROUTING}
+      AMQP_PASSWORD_ROUTING: ${AMQP_PASSWORD_ROUTING}
+      DB_PASSWORD_CONTEXT: ${DB_PASSWORD_CONTEXT}
+      AMQP_PASSWORD_CONTEXT: ${AMQP_PASSWORD_CONTEXT}
+      DB_PASSWORD_ANALYSIS: ${DB_PASSWORD_ANALYSIS}
+      AMQP_PASSWORD_ANALYSIS: ${AMQP_PASSWORD_ANALYSIS}
+      DB_PASSWORD_RESPONSE: ${DB_PASSWORD_RESPONSE}
+      AMQP_PASSWORD_RESPONSE: ${AMQP_PASSWORD_RESPONSE}
+      DB_PASSWORD_ESCALATION: ${DB_PASSWORD_ESCALATION}
+      AMQP_PASSWORD_ESCALATION: ${AMQP_PASSWORD_ESCALATION}
+      DB_PASSWORD_DELIVERY: ${DB_PASSWORD_DELIVERY}
+      AMQP_PASSWORD_DELIVERY: ${AMQP_PASSWORD_DELIVERY}
+      DB_PASSWORD_AUDIT: ${DB_PASSWORD_AUDIT}
+      AMQP_PASSWORD_AUDIT: ${AMQP_PASSWORD_AUDIT}
+
+  ingestion:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/ingestion/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_ingestion:${DB_PASSWORD_INGESTION}@postgres:5432/email_support
+      AMQP_URL: amqp://es_ingestion:${AMQP_PASSWORD_INGESTION}@rabbitmq:5672
+      TOKEN_CLI_INGESTION: ${TOKEN_CLI_INGESTION}
+      TOKEN_PARSER_INGESTION: ${TOKEN_PARSER_INGESTION}
+      TOKEN_DELIVERY_INGESTION: ${TOKEN_DELIVERY_INGESTION}
+      TOKEN_ESCALATION_INGESTION: ${TOKEN_ESCALATION_INGESTION}
+      WATCHDOG_DEADLINE_MS: ${WATCHDOG_DEADLINE_MS:-}
+    ports: ["127.0.0.1:3001:3000"]
+
+  parser:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/parser/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_parser:${DB_PASSWORD_PARSER}@postgres:5432/email_support
+      AMQP_URL: amqp://es_parser:${AMQP_PASSWORD_PARSER}@rabbitmq:5672
+      TOKEN_PARSER_INGESTION: ${TOKEN_PARSER_INGESTION}
+      TOKEN_TRIAGE_PARSER: ${TOKEN_TRIAGE_PARSER}
+      TOKEN_CLASSIFIER_PARSER: ${TOKEN_CLASSIFIER_PARSER}
+      TOKEN_ROUTING_PARSER: ${TOKEN_ROUTING_PARSER}
+      TOKEN_CONTEXT_PARSER: ${TOKEN_CONTEXT_PARSER}
+      TOKEN_ANALYSIS_PARSER: ${TOKEN_ANALYSIS_PARSER}
+      TOKEN_RESPONSE_PARSER: ${TOKEN_RESPONSE_PARSER}
+      TOKEN_ESCALATION_PARSER: ${TOKEN_ESCALATION_PARSER}
+      SUPPORT_ADDRESS: ${SUPPORT_ADDRESS:-}
+
+  triage:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/triage/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_triage:${DB_PASSWORD_TRIAGE}@postgres:5432/email_support
+      AMQP_URL: amqp://es_triage:${AMQP_PASSWORD_TRIAGE}@rabbitmq:5672
+      TOKEN_TRIAGE_PARSER: ${TOKEN_TRIAGE_PARSER}
+      TOKEN_TRIAGE_ESCALATION: ${TOKEN_TRIAGE_ESCALATION}
+
+  classifier:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/classifier/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_classifier:${DB_PASSWORD_CLASSIFIER}@postgres:5432/email_support
+      AMQP_URL: amqp://es_classifier:${AMQP_PASSWORD_CLASSIFIER}@rabbitmq:5672
+      TOKEN_CLASSIFIER_PARSER: ${TOKEN_CLASSIFIER_PARSER}
+      TOKEN_ROUTING_CLASSIFIER: ${TOKEN_ROUTING_CLASSIFIER}
+      TOKEN_ANALYSIS_CLASSIFIER: ${TOKEN_ANALYSIS_CLASSIFIER}
+      TOKEN_ESCALATION_CLASSIFIER: ${TOKEN_ESCALATION_CLASSIFIER}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_REFUSAL_FALLBACK: ${AI_REFUSAL_FALLBACK:-}
+      AI_FAULT: ${AI_FAULT:-}
+
+  routing:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/routing/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_routing:${DB_PASSWORD_ROUTING}@postgres:5432/email_support
+      AMQP_URL: amqp://es_routing:${AMQP_PASSWORD_ROUTING}@rabbitmq:5672
+      TOKEN_ROUTING_PARSER: ${TOKEN_ROUTING_PARSER}
+      TOKEN_ROUTING_CLASSIFIER: ${TOKEN_ROUTING_CLASSIFIER}
+      TOKEN_DELIVERY_ROUTING: ${TOKEN_DELIVERY_ROUTING}
+      TOKEN_RESPONSE_ROUTING: ${TOKEN_RESPONSE_ROUTING}
+      TOKEN_ESCALATION_ROUTING: ${TOKEN_ESCALATION_ROUTING}
+      TOKEN_ROUTING_ESCALATION: ${TOKEN_ROUTING_ESCALATION}
+      THRESHOLD_AUTO_SENTIMENT: ${THRESHOLD_AUTO_SENTIMENT:-}
+      THRESHOLD_AUTO_INTENT: ${THRESHOLD_AUTO_INTENT:-}
+      THRESHOLD_NEGATIVE_SIGNAL: ${THRESHOLD_NEGATIVE_SIGNAL:-}
+      THRESHOLD_MIN_CONFIDENCE: ${THRESHOLD_MIN_CONFIDENCE:-}
+
+  context:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/context/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_context:${DB_PASSWORD_CONTEXT}@postgres:5432/email_support
+      AMQP_URL: amqp://es_context:${AMQP_PASSWORD_CONTEXT}@rabbitmq:5672
+      TOKEN_CONTEXT_PARSER: ${TOKEN_CONTEXT_PARSER}
+      TOKEN_ANALYSIS_CONTEXT: ${TOKEN_ANALYSIS_CONTEXT}
+      TOKEN_RESPONSE_CONTEXT: ${TOKEN_RESPONSE_CONTEXT}
+      TOKEN_ESCALATION_CONTEXT: ${TOKEN_ESCALATION_CONTEXT}
+
+  analysis:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/analysis/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_analysis:${DB_PASSWORD_ANALYSIS}@postgres:5432/email_support
+      AMQP_URL: amqp://es_analysis:${AMQP_PASSWORD_ANALYSIS}@rabbitmq:5672
+      TOKEN_ANALYSIS_PARSER: ${TOKEN_ANALYSIS_PARSER}
+      TOKEN_ANALYSIS_CLASSIFIER: ${TOKEN_ANALYSIS_CLASSIFIER}
+      TOKEN_ANALYSIS_CONTEXT: ${TOKEN_ANALYSIS_CONTEXT}
+      TOKEN_RESPONSE_ANALYSIS: ${TOKEN_RESPONSE_ANALYSIS}
+      TOKEN_ESCALATION_ANALYSIS: ${TOKEN_ESCALATION_ANALYSIS}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_REFUSAL_FALLBACK: ${AI_REFUSAL_FALLBACK:-}
+      AI_FAULT: ${AI_FAULT:-}
+
+  response:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/response/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_response:${DB_PASSWORD_RESPONSE}@postgres:5432/email_support
+      AMQP_URL: amqp://es_response:${AMQP_PASSWORD_RESPONSE}@rabbitmq:5672
+      TOKEN_RESPONSE_PARSER: ${TOKEN_RESPONSE_PARSER}
+      TOKEN_RESPONSE_ROUTING: ${TOKEN_RESPONSE_ROUTING}
+      TOKEN_RESPONSE_CONTEXT: ${TOKEN_RESPONSE_CONTEXT}
+      TOKEN_RESPONSE_ANALYSIS: ${TOKEN_RESPONSE_ANALYSIS}
+      TOKEN_ESCALATION_RESPONSE: ${TOKEN_ESCALATION_RESPONSE}
+      TOKEN_DELIVERY_RESPONSE: ${TOKEN_DELIVERY_RESPONSE}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_REFUSAL_FALLBACK: ${AI_REFUSAL_FALLBACK:-}
+      AI_FAULT: ${AI_FAULT:-}
+
+  escalation:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/escalation/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_escalation:${DB_PASSWORD_ESCALATION}@postgres:5432/email_support
+      AMQP_URL: amqp://es_escalation:${AMQP_PASSWORD_ESCALATION}@rabbitmq:5672
+      TOKEN_ESCALATION_INGESTION: ${TOKEN_ESCALATION_INGESTION}
+      TOKEN_ESCALATION_PARSER: ${TOKEN_ESCALATION_PARSER}
+      TOKEN_ESCALATION_CLASSIFIER: ${TOKEN_ESCALATION_CLASSIFIER}
+      TOKEN_ESCALATION_ROUTING: ${TOKEN_ESCALATION_ROUTING}
+      TOKEN_ESCALATION_CONTEXT: ${TOKEN_ESCALATION_CONTEXT}
+      TOKEN_ESCALATION_ANALYSIS: ${TOKEN_ESCALATION_ANALYSIS}
+      TOKEN_ESCALATION_RESPONSE: ${TOKEN_ESCALATION_RESPONSE}
+      TOKEN_TRIAGE_ESCALATION: ${TOKEN_TRIAGE_ESCALATION}
+      TOKEN_ROUTING_ESCALATION: ${TOKEN_ROUTING_ESCALATION}
+      TOKEN_DELIVERY_ESCALATION: ${TOKEN_DELIVERY_ESCALATION}
+      AUTO_REPLY_CAP: ${AUTO_REPLY_CAP:-}
+      REVIEWER_TOKEN: ${REVIEWER_TOKEN:-}
+    ports: ["127.0.0.1:3009:3000"]
+
+  delivery:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/delivery/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_delivery:${DB_PASSWORD_DELIVERY}@postgres:5432/email_support
+      AMQP_URL: amqp://es_delivery:${AMQP_PASSWORD_DELIVERY}@rabbitmq:5672
+      TOKEN_DELIVERY_INGESTION: ${TOKEN_DELIVERY_INGESTION}
+      TOKEN_DELIVERY_ROUTING: ${TOKEN_DELIVERY_ROUTING}
+      TOKEN_DELIVERY_RESPONSE: ${TOKEN_DELIVERY_RESPONSE}
+      TOKEN_DELIVERY_ESCALATION: ${TOKEN_DELIVERY_ESCALATION}
+      TOKEN_CLI_DELIVERY: ${TOKEN_CLI_DELIVERY}
+      DELIVERY_LEASE_MS: ${DELIVERY_LEASE_MS:-}
+      SENDER_FAULT: ${SENDER_FAULT:-}
+    ports: ["127.0.0.1:3010:3000"]
+    volumes: [outbox:/outbox]
+
+  audit:
+    <<: *app
+    command: ["node", "--import", "tsx", "services/audit/src/main.ts"]
+    environment:
+      DATABASE_URL: postgres://es_audit:${DB_PASSWORD_AUDIT}@postgres:5432/email_support
+      AMQP_URL: amqp://es_audit:${AMQP_PASSWORD_AUDIT}@rabbitmq:5672
+      TOKEN_CLI_AUDIT: ${TOKEN_CLI_AUDIT}
+    ports: ["127.0.0.1:3011:3000"]
+
+volumes:
+  pgdata:
+  rabbitdata:
+  outbox:

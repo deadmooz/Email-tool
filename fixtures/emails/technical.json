@@ -1,0 +1,12 @@
+{
+  "messageId": "<technical@mail.example.test>",
+  "threadId": "thr-technical",
+  "fromAddress": "ira@example.test",
+  "fromName": "Ira Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "App problem",
+  "bodyText": "The app is broken and shows an error every time.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

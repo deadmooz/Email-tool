@@ -1,0 +1,12 @@
+{
+  "messageId": "<cancellation@mail.example.test>",
+  "threadId": "thr-cancellation",
+  "fromAddress": "noa@example.test",
+  "fromName": "Noa Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Subscription",
+  "bodyText": "Please cancel my subscription.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

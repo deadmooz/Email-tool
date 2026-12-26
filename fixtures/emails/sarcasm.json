@@ -1,0 +1,12 @@
+{
+  "messageId": "<sarcasm@mail.example.test>",
+  "threadId": "thr-sarcasm",
+  "fromAddress": "ari@example.test",
+  "fromName": "Ari Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "App",
+  "bodyText": "Oh great, the app crashed again.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

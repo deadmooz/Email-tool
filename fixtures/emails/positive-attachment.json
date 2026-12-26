@@ -1,0 +1,14 @@
+{
+  "messageId": "<positive-attachment@mail.example.test>",
+  "threadId": "thr-positive-attachment",
+  "fromAddress": "uma@example.test",
+  "fromName": "Uma Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Great",
+  "bodyText": "Thank you, great service!",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": [
+    "photo.jpg"
+  ]
+}

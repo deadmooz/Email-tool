@@ -1,0 +1,12 @@
+{
+  "messageId": "<general-question@mail.example.test>",
+  "threadId": "thr-general-question",
+  "fromAddress": "ray@example.test",
+  "fromName": "Ray Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Opening hours",
+  "bodyText": "Can you tell me your opening hours?",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

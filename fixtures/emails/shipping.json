@@ -1,0 +1,12 @@
+{
+  "messageId": "<shipping@mail.example.test>",
+  "threadId": "thr-shipping",
+  "fromAddress": "jo@example.test",
+  "fromName": "Jo Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Where is my order",
+  "bodyText": "My package never arrived and I am disappointed.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

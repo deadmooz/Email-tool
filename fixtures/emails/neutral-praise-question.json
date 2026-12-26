@@ -1,0 +1,12 @@
+{
+  "messageId": "<neutral-praise-question@mail.example.test>",
+  "threadId": "thr-neutral-praise-question",
+  "fromAddress": "kim@example.test",
+  "fromName": "Kim Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Export",
+  "bodyText": "Thanks, great product. How can I export my files?",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}

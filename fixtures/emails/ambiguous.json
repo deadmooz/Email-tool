@@ -1,0 +1,12 @@
+{
+  "messageId": "<ambiguous@mail.example.test>",
+  "threadId": "thr-ambiguous",
+  "fromAddress": "lee@example.test",
+  "fromName": "Lee Sample",
+  "toAddress": "support@yourdomain.test",
+  "subject": "Thoughts",
+  "bodyText": "Just some thoughts on a few things.",
+  "sentAt": "2026-12-26T09:00:00Z",
+  "headers": {},
+  "attachmentNames": []
+}
